@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Saans';
+  src: url('/fonts/SaansLight.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Saans';
+  src: url('/fonts/SaansRegular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Saans';
+  src: url('/fonts/SaansMedium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Saans';
+  src: url('/fonts/SaansSemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Saans';
+  src: url('/fonts/SaansBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ease-smooth: cubic-bezier(0.135, 0.9, 0.15, 1);
+}
+
+html,
+body {
+  font-family: 'Saans', ui-sans-serif, system-ui, sans-serif;
+  background-color: #f6faff;
+  color: #0a1022;
+  overflow-x: clip;
+}
+
+/* Dynamic bright-blue & white gradient base */
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes ambient-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 8%, 0) scale(1.08);
+  }
+}
+
+@keyframes ambient-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, -6%, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, -7%, 0) scale(1.1);
+  }
+}
+
+.bg-comics-gradient {
+  background: linear-gradient(125deg, #ffffff 0%, #eef5ff 35%, #d6eaff 68%, #f8fbff 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 22s ease-in-out infinite;
+}
+
+.animate-ambient-a {
+  animation: ambient-drift-a 18s ease-in-out infinite;
+}
+
+.animate-ambient-b {
+  animation: ambient-drift-b 24s ease-in-out infinite;
+}
+
+.animate-ambient-c {
+  animation: ambient-drift-c 28s ease-in-out infinite;
+}
+
+/* Transparent edge fade for ClientMarquee over dynamic gradient */
+.marquee-edge-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-comics-gradient,
+  .animate-ambient-a,
+  .animate-ambient-b,
+  .animate-ambient-c {
+    animation: none;
+  }
+}
+
+html.hide-cursor,
+html.hide-cursor * {
+  cursor: none !important;
+}
+
+/* Signature circle-mask reveal for Featured Work & Blog cards */
+.circle-mask {
+  clip-path: circle(0% at 50% 120%);
+  transition: clip-path 0.65s var(--ease-smooth);
+}
+
+@media (pointer: fine) {
+  .circle-mask-container:hover .circle-mask,
+  .circle-mask-container.is-active .circle-mask {
+    clip-path: circle(95% at 50% 65%);
+  }
+}
+
+/* Animated underline link in footer */
+.rise-link {
+  position: relative;
+}
+
+.rise-link::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 0;
+  background-color: currentColor;
+  transition: width 0.6s var(--ease-smooth);
+}
+
+.rise-link:hover::before {
+  right: auto;
+  left: 0;
+  width: 100%;
+}
+
+/* Infinite linear marquees */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth transition utility matching Rise at Seven */
+.ease-rise {
+  transition-timing-function: var(--ease-smooth);
+}

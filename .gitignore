@@ -1,0 +1,7 @@
+node_modules
+dist
+.firecrawl
+.env
+.env.local
+*.log
+deploy.sh
